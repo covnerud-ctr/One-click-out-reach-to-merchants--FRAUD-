@@ -1,0 +1,14 @@
+{
+  "name": "one-click-outreach",
+  "version": "1.0.0",
+  "description": "Admin portal MVP for cancelling orders and sending merchant outreach via Zendesk",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}
