@@ -41,5 +41,3 @@ curl -X POST http://localhost:3000/api/orders/1001/cancel-and-outreach \
 ## Notes
 
 This is intentionally a small MVP to demonstrate the workflow without requiring a live Zendesk account.
-
-HELLO CAROLINE!!
