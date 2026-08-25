@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fraud Queue Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="prod-badge">● PRODUCTION</div>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input type="text" placeholder="Quick navigation..." />
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn">★</button>
+        <button class="icon-btn">⚙</button>
+      </div>
+    </div>
+
+    <div class="layout">
+      <aside class="queue-panel">
+        <div class="queue-toolbar">
+          <label class="check-row">
+            <input type="checkbox" />
+            <span>Show completed queue items</span>
+          </label>
+          <button class="ghost-btn">Widescreen</button>
+        </div>
+
+        <h3>Incomplete fraud queue</h3>
+        <div id="queueList" class="queue-list"></div>
+      </aside>
+
+      <main class="modal-panel">
+        <div class="modal-card">
+          <div class="modal-header">
+            <span class="title">Add classification, fraud type, and case notes</span>
+          </div>
+
+          <div class="field-group">
+            <label>Classification "Fraud"</label>
+            <div class="select-wrap">
+              <select id="classificationType">
+                <option value="">Select type</option>
+                <option value="Suspected first-party fraud">Suspected first-party fraud</option>
+                <option value="Suspected third-party fraud">Suspected third-party fraud</option>
+                <option value="Not suspected">Not suspected</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group compact-row">
+            <div class="mini-box">
+              <div class="mini-label">Email address</div>
+              <div id="merchantEmail" class="mini-value">crazecrps@gmail.com</div>
+            </div>
+            <div class="mini-box">
+              <div class="mini-label">Email domain</div>
+              <div class="mini-value">gmail.com</div>
+            </div>
+            <div class="mini-box">
+              <div class="mini-label">Phone number</div>
+              <div class="mini-value">+447494843374</div>
+            </div>
+          </div>
+
+          <div class="field-group notes-field">
+            <label>Notes</label>
+            <textarea id="caseNotes" rows="4">River organization number 11703789</textarea>
+          </div>
+
+          <div class="reason-box">
+            <div class="reason-header">Queue flag reasons:</div>
+            <div class="reason-list">
+              <div class="reason-chip positive">Common domain when company domain exists</div>
+              <div class="reason-chip positive">Manual investigation on business bank account</div>
+            </div>
+            <div class="reason-text">Select any details you want to add to the deny list.</div>
+          </div>
+
+          <div class="detail-grid">
+            <div class="detail-item">
+              <label>Email</label>
+              <input value="crazecrps@gmail.com" />
+            </div>
+            <div class="detail-item">
+              <label>Email domain</label>
+              <input value="gmail.com" />
+            </div>
+            <div class="detail-item">
+              <label>Company name</label>
+              <input value="BESPOKE FURNITURE FURNITURE LTD" />
+            </div>
+            <div class="detail-item">
+              <label>Company national ID</label>
+              <input value="11703789" />
+            </div>
+            <div class="detail-item">
+              <label>Phone number</label>
+              <input value="+447494843374" />
+            </div>
+            <div class="detail-item">
+              <label>Device fingerprint</label>
+              <input value="" />
+            </div>
+          </div>
+
+          <div class="bottom-actions">
+            <button class="secondary-btn">Cancel</button>
+            <button id="outreachButton" class="primary-btn hidden">Reach out to merchant</button>
+            <button id="completeButton" class="primary-btn">Complete queue item</button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="details-panel">
+        <div class="merchant-table-wrap">
+          <div class="table-header">
+            <span>Buyer company</span>
+            <span>Country code</span>
+          </div>
+          <div id="merchantTable" class="merchant-table"></div>
+        </div>
+      </aside>
+    </div>
+
+    <div id="confirmOverlay" class="confirm-overlay hidden">
+      <div class="confirm-box">
+        <div class="confirm-header">Confirm outreach</div>
+        <p id="confirmText">This creates an internal note for testing and finalises the outreach in Zendesk.</p>
+        <div class="confirm-actions">
+          <button id="confirmCancel" class="secondary-btn">No</button>
+          <button id="confirmYes" class="primary-btn">Yes</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
